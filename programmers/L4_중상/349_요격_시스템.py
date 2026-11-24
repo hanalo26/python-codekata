@@ -3,7 +3,7 @@
 # 문제 링크: https://school.programmers.co.kr/learn/courses/30/lessons/181188
 # 알고리즘: 그리디, 정렬
 # 작성자: 백하은
-# 작성일: 2026. 11. 24. 18:18:35
+# 작성일: 2026. 11. 24. 18:19:20
 
 """
 [문제 핵심 조건 및 규칙 정리]
@@ -23,7 +23,7 @@ def solution(targets):
     targets.sort(key=lambda x: (x[1],x[0]))
     
     answer = 0
-    shot_x = -1 # 폭격 미사일 요격을 위해 발사한 미사일 위치의 끝점
+    shot_x = -1 # 폭격 미사일 요격을 위해 발사한 미사일 위치의 끝점 (어차피 s는 0 이상인 수이므로 -1로 설정)
     
     # 2. 정렬된 구간을 차례대로 순회
     for s, e in targets:
