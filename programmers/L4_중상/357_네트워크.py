@@ -3,7 +3,7 @@
 # 문제 링크: https://school.programmers.co.kr/learn/courses/30/lessons/43162
 # 알고리즘: DFS/BFS
 # 작성자: 백하은
-# 작성일: 2026. 12. 03. 15:17:27
+# 작성일: 2026. 12. 03. 15:19:12
 
 """
 # BFS로 푼 방법
