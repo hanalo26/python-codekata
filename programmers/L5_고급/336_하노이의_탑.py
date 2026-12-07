@@ -3,7 +3,7 @@
 # 문제 링크: https://school.programmers.co.kr/learn/courses/30/lessons/12946
 # 알고리즘: 재귀, 분할정복
 # 작성자: 백하은
-# 작성일: 2026. 12. 07. 14:18:09
+# 작성일: 2026. 12. 07. 14:18:56
 
 """
 [구해야 하는 것]
@@ -19,7 +19,7 @@ def solution(n):
 
     # 원판 1개씩만 옮기는 규칙을 지키며, disk_cnt개의 원판을 src -> dst로 옮기는 '일련의 1개씩 이동 과정'을 answer에 기록하는 함수
     def move_disks(disk_cnt, src, temp, dst):
-        # 기저 조건: 옮길 원판이 1개 남았을 때만 실제로 원판 1개를 src -> dst로 이동 기록
+        # 조건: 옮길 원판이 1개 남았을 때만 실제로 원판 1개를 src -> dst로 이동 기록
         if disk_cnt == 1:
             answer.append([src, dst])
             return
