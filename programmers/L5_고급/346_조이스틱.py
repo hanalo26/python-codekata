@@ -3,7 +3,7 @@
 # 문제 링크: https://school.programmers.co.kr/learn/courses/30/lessons/42860
 # 알고리즘: 그리디
 # 작성자: 백하은
-# 작성일: 2026. 12. 10. 16:55:42
+# 작성일: 2026. 12. 10. 16:56:25
 
 def solution(name):
     # 1.단어의 길이
@@ -15,7 +15,7 @@ def solution(name):
     for c in name:
         # a->b->c의 순서로 움직일 때, a를 기준으로 몇 번 움직여야 하는지 계산
         up = ord(c) - ord("A")
-        # 앒파벳 역순으로 움직일 때, 움직여야 하는 횟수 (말파벳은 26개)
+        # 알파벳 역순으로 움직일 때, 움직여야 하는 횟수 (알파벳은 26개)
         down = 26 - up
         # a를 기준으로 조이스틱을 더 적게 움직일 수 있는 방향과 그 횟수
         up_down += min(up, down)
