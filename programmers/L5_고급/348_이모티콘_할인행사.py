@@ -3,15 +3,15 @@
 # 문제 링크: https://school.programmers.co.kr/learn/courses/30/lessons/150368
 # 알고리즘: 완전탐색
 # 작성자: 백하은
-# 작성일: 2026. 12. 14. 15:31:55
+# 작성일: 2026. 12. 14. 15:33:32
 
 """
 (1) users : 사용자 n명의 구매 기준 [구매 기준 할인율, 이모티콘 플러스로 바꾸는 기준 금액]
 (2) emoticons : 이모티콘 m개의 정가 [이모티콘별 정가]
 (3) 할인율은 10, 20, 30, 40%로만 적용 가능
-(4) 이번 행사의 목표
-    - 아모티콘 플러스 사용자 최대한 늘리기
-    - 이모티콘 판매액을 최대한 높이기
+(4) 이번 행사의 목표 (우선순위 있음)
+    - 1순위: 이모티콘 플러스 가입자 수 최대
+    - 2순위: 가입자 수가 같다면 판매액 최대
 (5) 출력해야 하는 것 = [이모티콘 플러스 가입자 수, 이모티콘 매출액]
 """
 from itertools import product
@@ -24,11 +24,12 @@ def solution(users, emoticons):
     
     # 이모티콘의 개수만큼 할인율을 중복 적용해 만든 이모티콘 할인가 확인
     num_of_emoji = len(emoticons)
+    
+    # 각 이모티콘이 얼마나 할인하고 있는지에 대한 시나리오를 씀 (ex) [10,10] -> 0번 이모티콘과 1번 이모티콘은 모두 10% 할인 중!
     for rates in product(discount_rates, repeat=num_of_emoji):
         num_of_plus_users = 0 # 이모티콘 플러스 가입자 수
         total_sales = 0 # 이모티콘 매출액
         
-        # 첫번째 for문을 통해 각 이모티콘이 얼마나 할인하고 있는지에 대한 시나리오를 씀 (ex) [10,10] -> 0번 이모티콘과 1번 이모티콘은 모두 10% 할인 중!
         for min_rate, limit in users:
             used_money = 0
             for price, rate in zip(emoticons, rates):
