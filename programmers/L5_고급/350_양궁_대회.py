@@ -3,7 +3,7 @@
 # 문제 링크: https://school.programmers.co.kr/learn/courses/30/lessons/92342
 # 알고리즘: 완전탐색, 그리디
 # 작성자: 백하은
-# 작성일: 2026. 12. 15. 14:36:23
+# 작성일: 2026. 12. 15. 14:36:51
 
 """
 [양궁대회 규칙]
@@ -47,7 +47,7 @@ def solution(n, info):
     # idx는 과녁 위치(0 → 10점, 10 → 0점), num_of_arrorws는 남은 화살 개수를 의미함
     def dfs(idx, num_of_arrorws):
         # 바깥 변수 best_diff, answer에 새 값을 대입하려면 nonlocal 선언이 필요함
-        # 💡 그럼 ryan은 왜 nonlocal이 없어도 되는 이유 -> ryan[idx] = ...는 리스트를 새로 대입하는 게 아니라, 기존 리스트의 칸 안의 값만 바꾸는 것이라서
+        # 💡ryan은 왜 nonlocal이 없어도 되는 이유 -> ryan[idx] = ...는 리스트를 새로 대입하는 게 아니라, 기존 리스트의 칸 안의 값만 바꾸는 것이라서
         nonlocal best_diff, answer
         
         # 함수를 종료시키는 조건
