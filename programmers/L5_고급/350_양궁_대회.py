@@ -3,12 +3,12 @@
 # 문제 링크: https://school.programmers.co.kr/learn/courses/30/lessons/92342
 # 알고리즘: 완전탐색, 그리디
 # 작성자: 백하은
-# 작성일: 2026. 12. 15. 14:24:19
+# 작성일: 2026. 12. 15. 14:36:23
 
 """
 [양궁대회 규칙]
 1. 어피치 -> 라이언 순서로 진행
-2. 같은 점수를 맞힌 화살이 어피치가 a개이고, 라이언이 b개라면 a>b 또는 a<b라면 둘 중 더 많은 화살을 맞힌 쪽이 해당 점수를 가져감 (단, a=b라면 어피치가 점수를 가져가며 a와 b는 모두 0이 아니어야 함)
+2. 같은 점수를 맞힌 화살이 어피치가 a개이고, 라이언이 b개라면 a>b 또는 a<b라면 둘 중 더 많은 화살을 맞힌 쪽이 해당 점수를 가져감 (단, "a = b ≥ 1이면 어피치, a = b = 0이면 아무도 못 가져감)
 3. 최종 점수가 높은 쪽이 우승하지만, 두 선수의 점수가 같다면 우승자는 어피치가 됨
 
 [변수]
@@ -26,7 +26,7 @@ def solution(n, info):
     ryan = [0] * 11 # 라이언이 점수별 화살을 쏜 기록
     
     # 두 사람의 점수 및 점수차이 계산
-    # 이 함수는 solution 함수 내부에 있어서 입력값을 안 쓰면 solution 함수의 변수를 그대로 꺼내쓸 수 있음
+    # 이 함수는 solution 함수 내부에 있어서 solution 함수의 변수를 그대로 사용할 수 있음
     def cal_score_diff():
         r_score = 0 # 라이언의 점수
         a_score = 0 # 어피치의 점수
@@ -44,9 +44,10 @@ def solution(n, info):
         return r_score - a_score
         
     # 10점부터 0점까지 각 점수를 쏜 화살의 개수를 비교해 해당 점수를 얻을 수 있을지 없을지 비교하는 함수
-    # idx는 점수를, num_of_arrorws는 화살의 개수를 의미
+    # idx는 과녁 위치(0 → 10점, 10 → 0점), num_of_arrorws는 남은 화살 개수를 의미함
     def dfs(idx, num_of_arrorws):
-        # 외부 함수에 있는 변수 호출
+        # 바깥 변수 best_diff, answer에 새 값을 대입하려면 nonlocal 선언이 필요함
+        # 💡 그럼 ryan은 왜 nonlocal이 없어도 되는 이유 -> ryan[idx] = ...는 리스트를 새로 대입하는 게 아니라, 기존 리스트의 칸 안의 값만 바꾸는 것이라서
         nonlocal best_diff, answer
         
         # 함수를 종료시키는 조건
@@ -77,13 +78,17 @@ def solution(n, info):
         if num_of_arrorws >= need_arrows:
             ryan[idx] = need_arrows
             dfs(idx+1, num_of_arrorws - need_arrows) # 다음 점수로 이동해 dfs 함수 다시 실시
-            # 해당 점수를 맞힌 화살의 개수 초기화
+            # 해당 점수를 맞힌 화살의 개수 초기화 (다음 경우의 수 계산을 위해서)
             ryan[idx] = 0
         
         # 옵션 2. 해당 점수 포기 -> 다른 점수에 화살을 맞힐 때 사용
         dfs(idx+1, num_of_arrorws)
         
     # 10점부터 화살 n발을 가지고 라이언이 우승하는 경우의 수 찾기
+    # 특정 점수를 얻거나 포기하는 경우의 수를 하나씩 해보면서 정답을 찾음
+    # [정답 선택 우선순위]
+    # - 1순위: 점수 차이가 가장 큰 배열
+    # - 2순위(동점일 때): 낮은 점수를 더 많이 맞힌 배열
     dfs(0, n)
     
     return answer
