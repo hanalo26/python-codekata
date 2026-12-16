@@ -3,7 +3,7 @@
 # 문제 링크: https://school.programmers.co.kr/learn/courses/30/lessons/150369
 # 알고리즘: 그리디
 # 작성자: 백하은
-# 작성일: 2026. 12. 16. 14:55:22
+# 작성일: 2026. 12. 16. 14:56:34
 
 """
 [구해야 하는 것]
@@ -33,7 +33,7 @@ def solution(cap, n, deliveries, pickups):
         pick_up += pickups[i]
         
         # 배달하거나 수거해야 하는 상자 이동 시작
-        # 🟥 처음에 while문의 조건 연결을 'and'로 해서 수거나 배달 중 하나가 안 끝난 상황을 고려하지 못했으나 'or'로 변경하여 해당 문제를 해결함
+        # 🟥처음에 while문의 조건 연결을 'and'로 해서 수거나 배달 중 하나가 안 끝난 상황을 고려하지 못했으나 'or'로 변경하여 해당 문제를 해결함
         while delivery > 0 or pick_up > 0:
             delivery -= cap
             pick_up -= cap
